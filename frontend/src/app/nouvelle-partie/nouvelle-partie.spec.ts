@@ -1,7 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
-import { Router, provideRouter } from '@angular/router';
+import { ActivatedRoute, Router, convertToParamMap, provideRouter } from '@angular/router';
 import { NouvellePartie } from './nouvelle-partie';
 
 describe('NouvellePartie', () => {
@@ -110,5 +110,48 @@ describe('NouvellePartie', () => {
       );
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('20 manches maximum');
+  });
+});
+
+describe('NouvellePartie from the catalogue', () => {
+  it('should start from the theme and the difficulty chosen in the catalogue', () => {
+    TestBed.configureTestingModule({
+      imports: [NouvellePartie],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideRouter([]),
+        {
+          provide: ActivatedRoute,
+          useValue: {
+            snapshot: {
+              queryParamMap: convertToParamMap({
+                theme: 'artist-5542',
+                difficulty: 'HARD',
+                name: '100% Stromae',
+              }),
+            },
+          },
+        },
+      ],
+    });
+    const fixture = TestBed.createComponent(NouvellePartie);
+    const httpTesting = TestBed.inject(HttpTestingController);
+    fixture.detectChanges();
+    httpTesting
+      .expectOne('/api/themes')
+      .flush([{ id: 'chart-world', name: 'Top Monde', category: 'Classements', coverUrl: null }]);
+    httpTesting.expectOne('/api/quizzes?page=0&size=50').flush({
+      content: [],
+      page: 0,
+      size: 50,
+      totalElements: 0,
+      totalPages: 0,
+    });
+    const component = fixture.componentInstance;
+    expect(component.gameForm.controls.themeId.value).toBe('artist-5542');
+    expect(component.gameForm.controls.difficulty.value).toBe('HARD');
+    expect(component.themes()[0].name).toBe('100% Stromae');
+    httpTesting.verify();
   });
 });

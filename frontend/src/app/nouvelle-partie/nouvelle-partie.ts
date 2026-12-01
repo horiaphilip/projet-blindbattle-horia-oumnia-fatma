@@ -8,7 +8,7 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -73,11 +73,22 @@ export class NouvellePartie implements OnInit {
     private gameService: GameService,
     private quizService: QuizService,
     private router: Router,
+    private route: ActivatedRoute,
   ) {}
 
   ngOnInit(): void {
+    const params = this.route.snapshot.queryParamMap;
+    const chosenTheme = params.get('theme');
+    const chosenDifficulty = params.get('difficulty');
+    if (chosenTheme) {
+      this.gameForm.patchValue({ source: 'THEME', themeId: chosenTheme });
+    }
+    if (chosenDifficulty === 'EASY' || chosenDifficulty === 'HARD') {
+      this.gameForm.patchValue({ difficulty: chosenDifficulty });
+    }
     this.gameService.getThemes().subscribe({
-      next: (themes) => this.themes.set(themes),
+      next: (themes) =>
+        this.themes.set(this.withChosenTheme(themes, chosenTheme, params.get('name'))),
       error: () =>
         this.errorMessages.set(['Les thèmes sont indisponibles, choisis un de tes quiz.']),
     });
@@ -106,6 +117,13 @@ export class NouvellePartie implements OnInit {
         );
       },
     });
+  }
+
+  private withChosenTheme(themes: Theme[], id: string | null, name: string | null): Theme[] {
+    if (!id || themes.some((theme) => theme.id === id)) {
+      return themes;
+    }
+    return [{ id, name: name ?? 'Thème choisi', category: 'Artiste', coverUrl: null }, ...themes];
   }
 
   private settings(): GameSettings {

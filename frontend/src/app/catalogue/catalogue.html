@@ -1,0 +1,126 @@
+<section class="page">
+  <p class="tag">Catalogue</p>
+  <h1>Choisis ta musique</h1>
+  <p class="muted lead">
+    Clique sur un thème pour lancer une partie, ou regarde d'abord les morceaux avec « Aperçu ».
+  </p>
+
+  <div class="toolbar card">
+    <div class="difficulty" role="radiogroup" aria-label="Difficulté">
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="difficulty() === 'EASY'"
+        [class.selected]="difficulty() === 'EASY'"
+        (click)="setDifficulty('EASY')"
+      >
+        Facile
+      </button>
+      <button
+        type="button"
+        role="radio"
+        [attr.aria-checked]="difficulty() === 'HARD'"
+        [class.selected]="difficulty() === 'HARD'"
+        (click)="setDifficulty('HARD')"
+      >
+        Difficile
+      </button>
+    </div>
+    <p class="muted hint">
+      {{
+        difficulty() === 'EASY'
+          ? 'Les morceaux les plus populaires du thème'
+          : 'Les morceaux moins connus du thème'
+      }}
+    </p>
+
+    <label class="field search">
+      <span>Un artiste en particulier ?</span>
+      <input
+        type="search"
+        [formControl]="search"
+        placeholder="Stromae, Aya Nakamura, Daft Punk..."
+      />
+    </label>
+  </div>
+
+  @if (searching()) {
+    <p class="message info">Recherche...</p>
+  }
+  @if (searchError()) {
+    <p class="message error">La recherche d'artistes est indisponible pour le moment.</p>
+  }
+  @if (artistThemes().length > 0) {
+    <h2>Artistes</h2>
+    <div class="grid">
+      @for (theme of artistThemes(); track theme.id) {
+        <div class="item">
+          <app-theme-card [theme]="theme" (selected)="choose($event)"></app-theme-card>
+          <button class="button secondary small" type="button" (click)="showPreview(theme)">
+            Aperçu
+          </button>
+        </div>
+      }
+    </div>
+  }
+
+  @if (previewTheme(); as theme) {
+    <div class="card preview" aria-live="polite">
+      <div class="preview-header">
+        <h2>{{ theme.name }} · {{ difficulty() === 'EASY' ? 'Facile' : 'Difficile' }}</h2>
+        <button class="button secondary small" type="button" (click)="closePreview()">
+          Fermer
+        </button>
+      </div>
+      @if (previewLoading()) {
+        <p class="message info">Chargement des morceaux...</p>
+      }
+      @if (previewError()) {
+        <p class="message error">Impossible de charger les morceaux de ce thème.</p>
+      }
+      @if (preview(); as detail) {
+        <ol class="tracks">
+          @for (track of detail.tracks.slice(0, 10); track track.id) {
+            <li>
+              @if (track.coverUrl) {
+                <img [src]="track.coverUrl" alt="" loading="lazy" />
+              }
+              <span class="track-text">
+                <strong>{{ track.title }}</strong>
+                <span class="muted">{{ track.artist }}</span>
+              </span>
+              <span class="muted">{{ track.durationSeconds | duration }}</span>
+              @if (!track.hasPreview) {
+                <span class="badge">pas d'extrait</span>
+              }
+            </li>
+          } @empty {
+            <li class="muted">Aucun morceau jouable dans ce thème.</li>
+          }
+        </ol>
+        <button class="button" type="button" (click)="choose(theme)">Jouer ce thème</button>
+      }
+    </div>
+  }
+
+  @if (loading()) {
+    <p class="message info">Chargement des thèmes...</p>
+  }
+  @if (error()) {
+    <p class="message error">Impossible de charger les thèmes.</p>
+  }
+
+  @for (group of groups(); track group.category) {
+    <h2>{{ group.category }}</h2>
+    <div class="grid">
+      @for (theme of group.themes; track theme.id) {
+        <div class="item">
+          <app-theme-card [theme]="theme" (selected)="choose($event)"></app-theme-card>
+          <button class="button secondary small" type="button" (click)="showPreview(theme)">
+            Aperçu
+          </button>
+        </div>
+      }
+    </div>
+  }
+</section>

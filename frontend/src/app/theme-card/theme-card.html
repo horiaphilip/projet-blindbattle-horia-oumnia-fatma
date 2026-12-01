@@ -1,0 +1,16 @@
+<button
+  class="theme-card"
+  type="button"
+  (click)="select()"
+  [attr.aria-label]="'Jouer : ' + theme.name"
+>
+  @if (theme.coverUrl) {
+    <img [src]="theme.coverUrl" alt="" loading="lazy" />
+  } @else {
+    <span class="placeholder" aria-hidden="true">♪</span>
+  }
+  <span class="text">
+    <strong>{{ theme.name }}</strong>
+    <span class="category">{{ theme.category }}</span>
+  </span>
+</button>
