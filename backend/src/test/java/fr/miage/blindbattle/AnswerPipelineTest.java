@@ -66,7 +66,7 @@ class AnswerPipelineTest {
         await().atMost(Duration.ofSeconds(8)).until(() -> roundStatus(round.id()) == RoundStatus.ENDED);
         assertThat(players.findByToken(UUID.fromString(ana)).orElseThrow().getScore()).isBetween(500, 1000);
         assertThat(players.findByToken(UUID.fromString(tom)).orElseThrow().getScore()).isZero();
-        await().atMost(Duration.ofSeconds(5)).until(() -> current(code).id() != round.id());
+        await().ignoreExceptions().atMost(Duration.ofSeconds(5)).until(() -> current(code).id() != round.id());
     }
 
     @Test void retriesAndSecondAnswersCountOnce() throws Exception {
