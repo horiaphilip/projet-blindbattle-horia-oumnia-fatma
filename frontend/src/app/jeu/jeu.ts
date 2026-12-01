@@ -1,4 +1,5 @@
 import { Component, OnDestroy, OnInit, signal } from '@angular/core';
+import { NgClass, UpperCasePipe } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -15,11 +16,22 @@ import {
 } from '../game';
 import { GameService } from '../game-service';
 import { GameStreamService } from '../game-stream-service';
+import { Podium } from '../podium/podium';
+import { PointsPipe } from '../points-pipe';
 import { Scoreboard } from '../scoreboard/scoreboard';
 
 @Component({
   selector: 'app-jeu',
-  imports: [RouterLink, AnswerPad, Countdown, Scoreboard],
+  imports: [
+    RouterLink,
+    NgClass,
+    UpperCasePipe,
+    PointsPipe,
+    AnswerPad,
+    Countdown,
+    Podium,
+    Scoreboard,
+  ],
   templateUrl: './jeu.html',
   styleUrl: './jeu.scss',
 })

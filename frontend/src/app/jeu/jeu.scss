@@ -40,9 +40,11 @@
   }
 }
 
-.streak {
-  font-size: 1.2rem;
-  font-weight: 700;
+.gain {
+  font-family: var(--font-neon);
+  font-size: 1.8rem;
+  color: #fff;
+  text-shadow: var(--glow-yellow);
 }
 
 .rank {

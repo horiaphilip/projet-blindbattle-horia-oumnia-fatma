@@ -1,0 +1,9 @@
+<audio #audio preload="auto" (ended)="onEnded()"></audio>
+<div class="player" [class.active]="active()">
+  <div class="equalizer" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  @if (blocked()) {
+    <button class="button play" type="button" (click)="play()">Lancer l'extrait</button>
+  }
+</div>

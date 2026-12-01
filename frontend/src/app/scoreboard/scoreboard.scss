@@ -10,11 +10,13 @@
   gap: 12px;
   padding: 10px 14px;
   margin-bottom: 6px;
+  border: 1px solid rgba(166, 77, 255, 0.35);
   border-radius: 10px;
-  background: var(--surface-light);
+  background: rgba(42, 29, 79, 0.6);
 
   &.me {
-    outline: 2px solid var(--secondary);
+    border-color: var(--secondary);
+    box-shadow: 0 0 14px rgba(34, 230, 255, 0.45);
   }
 
   &.podium .rank {

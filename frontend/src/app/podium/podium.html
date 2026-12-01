@@ -1,0 +1,9 @@
+<div class="podium">
+  @for (standing of top(); track standing.playerId; let index = $index) {
+    <div class="step step-{{ index + 1 }}">
+      <span class="medal">{{ index + 1 }}</span>
+      <strong class="nickname">{{ standing.nickname }}</strong>
+      <span class="score">{{ standing.score }} pts</span>
+    </div>
+  }
+</div>

@@ -1,15 +1,22 @@
 @use '@angular/material' as mat;
 
 :root {
-  --bg: #0f0c1d;
-  --surface: #1b1730;
-  --surface-light: #262140;
-  --text: #f4f1ff;
-  --muted: #a9a3c7;
-  --primary: #ff3d7f;
-  --secondary: #3dd6ff;
-  --success: #3ddc97;
-  --danger: #ff5c5c;
+  --bg: #0a0614;
+  --surface: rgba(22, 13, 44, 0.88);
+  --surface-light: #2a1d4f;
+  --text: #fdf7ff;
+  --muted: #b9acdb;
+  --primary: #ff2fb3;
+  --secondary: #22e6ff;
+  --accent: #ffe347;
+  --violet: #a64dff;
+  --success: #3dffa2;
+  --danger: #ff4d6d;
+  --glow-pink: 0 0 4px #ffd1f0, 0 0 12px #ff2fb3, 0 0 28px rgba(255, 47, 179, 0.7);
+  --glow-cyan: 0 0 4px #d6fbff, 0 0 12px #22e6ff, 0 0 28px rgba(34, 230, 255, 0.6);
+  --glow-yellow: 0 0 4px #fff6c2, 0 0 12px #ffe347, 0 0 24px rgba(255, 227, 71, 0.55);
+  --font-neon: 'Tilt Neon', system-ui, sans-serif;
+  --font-script: 'Yellowtail', cursive;
 }
 
 html {
@@ -33,7 +40,13 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 15% -10%, rgba(166, 77, 255, 0.35), transparent 55%),
+    radial-gradient(ellipse at 100% 20%, rgba(34, 230, 255, 0.16), transparent 45%),
+    radial-gradient(ellipse at 50% 110%, rgba(255, 47, 179, 0.22), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Crect width='120' height='60' fill='%23080512'/%3E%3Cg fill='%23140c27'%3E%3Crect x='1' y='1' width='57' height='27' rx='2'/%3E%3Crect x='61' y='1' width='58' height='27' rx='2'/%3E%3Crect x='-29' y='31' width='57' height='27' rx='2'/%3E%3Crect x='31' y='31' width='57' height='27' rx='2'/%3E%3Crect x='91' y='31' width='57' height='27' rx='2'/%3E%3C/g%3E%3C/svg%3E");
+  background-attachment: fixed;
   color: var(--text);
   font-family:
     system-ui,
@@ -45,6 +58,23 @@ body {
 
 a {
   color: var(--secondary);
+}
+
+h1,
+h2 {
+  font-family: var(--font-neon);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  color: #fff;
+  text-shadow: var(--glow-pink);
+}
+
+h2 {
+  color: #fff;
+  text-shadow: var(--glow-cyan);
 }
 
 select option {
@@ -60,8 +90,13 @@ select option {
 
 .card {
   background: var(--surface);
-  border-radius: 16px;
+  border: 1px solid rgba(255, 47, 179, 0.35);
+  border-radius: 18px;
   padding: 24px;
+  box-shadow:
+    0 0 18px rgba(166, 77, 255, 0.18),
+    inset 0 0 24px rgba(255, 47, 179, 0.05);
+  backdrop-filter: blur(4px);
 }
 
 .button {
@@ -75,6 +110,15 @@ select option {
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
+  box-shadow: 0 0 14px rgba(255, 47, 179, 0.55);
+  transition:
+    box-shadow 0.2s,
+    transform 0.2s;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 24px rgba(255, 47, 179, 0.85);
+    transform: translateY(-1px);
+  }
 
   &:disabled {
     opacity: 0.4;
@@ -82,7 +126,14 @@ select option {
   }
 
   &.secondary {
-    background: var(--surface-light);
+    background: transparent;
+    border: 1px solid var(--secondary);
+    color: var(--secondary);
+    box-shadow: 0 0 10px rgba(34, 230, 255, 0.35);
+
+    &:hover:not(:disabled) {
+      box-shadow: 0 0 20px rgba(34, 230, 255, 0.6);
+    }
   }
 
   &.danger {
@@ -180,5 +231,80 @@ select option {
         overflow-wrap: normal;
       }
     }
+  }
+}
+
+.neon-pink {
+  color: #fff;
+  text-shadow: var(--glow-pink);
+}
+
+.neon-cyan {
+  color: #fff;
+  text-shadow: var(--glow-cyan);
+}
+
+.neon-yellow {
+  color: #fff;
+  text-shadow: var(--glow-yellow);
+}
+
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+}
+
+.chevrons {
+  font-family: var(--font-neon);
+  letter-spacing: -0.1em;
+  color: var(--secondary);
+  text-shadow: var(--glow-cyan);
+}
+
+.neon-frame {
+  border: 3px solid var(--primary);
+  border-radius: 18px;
+  box-shadow:
+    var(--glow-pink),
+    inset 0 0 16px rgba(255, 47, 179, 0.45);
+}
+
+.page {
+  animation: page-in 0.5s ease-out both;
+}
+
+.button:not(.secondary):not(.danger) {
+  background-image: linear-gradient(110deg, var(--primary), var(--violet), var(--primary));
+  background-size: 200% 100%;
+
+  &:hover:not(:disabled) {
+    animation: shimmer 1.4s linear infinite;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

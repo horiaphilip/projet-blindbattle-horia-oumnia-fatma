@@ -187,8 +187,9 @@ describe('Jeu', () => {
         },
       ]),
     );
-    expect(text()).toContain('Bravo ! +950');
-    expect(text()).toContain('Série de 2');
+    expect(text()).toContain('Bravo !');
+    expect(text()).toContain('+950 pts · série x2');
+    expect(fixture.nativeElement.querySelector('.result').classList).toContain('correct');
     expect(text()).toContain('Get Lucky');
     expect(text()).toContain('1er');
   });

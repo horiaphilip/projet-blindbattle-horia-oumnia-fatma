@@ -140,6 +140,7 @@ describe('PartieHote', () => {
     httpTesting
       .expectOne('/api/games/ABC234/rounds/current/preview')
       .flush({ roundId: 4, roundNumber: 1, previewUrl: 'https://cdn.example/1.mp3' });
+    fixture.detectChanges();
     expect(play).toHaveBeenCalled();
     expect(fixture.nativeElement.querySelector('audio').src).toBe('https://cdn.example/1.mp3');
     expect(text()).toContain('Manche 1 / 3');

@@ -38,7 +38,7 @@ describe('Scoreboard', () => {
     fixture.componentRef.setInput('showPoints', true);
     fixture.detectChanges();
     const points = rows().map((row) => row.querySelector('.points')?.textContent?.trim());
-    expect(points).toEqual(['+900', '✗', '–']);
+    expect(points).toEqual(['+900 pts', '✗', '–']);
   });
 
   it('should limit the number of rows', () => {

@@ -41,7 +41,7 @@ describe('ScoreChart', () => {
   });
 
   it('should use the theme colors', () => {
-    expect(component.data.datasets[0].borderColor).toBe('#ff3d7f');
-    expect(component.data.datasets[0].pointBackgroundColor).toBe('#3dd6ff');
+    expect(component.data.datasets[0].borderColor).toBe('#ff2fb3');
+    expect(component.data.datasets[0].pointBackgroundColor).toBe('#22e6ff');
   });
 });

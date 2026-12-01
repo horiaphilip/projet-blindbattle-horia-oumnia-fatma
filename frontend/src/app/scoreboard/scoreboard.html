@@ -1,11 +1,11 @@
 <ol class="scoreboard">
   @for (standing of visible(); track standing.playerId; let index = $index) {
-    <li class="row" [class.me]="standing.playerId === highlight" [class.podium]="index < 3">
+    <li class="row" [ngClass]="{ me: standing.playerId === highlight, podium: index < 3 }">
       <span class="rank">{{ index + 1 }}</span>
       <span class="nickname">{{ standing.nickname }}</span>
       @if (showPoints && standing.answered !== undefined) {
         <span class="points" [class.correct]="standing.correct">
-          {{ standing.correct ? '+' + standing.points : standing.answered ? '✗' : '–' }}
+          {{ standing.correct ? (standing.points | points) : standing.answered ? '✗' : '–' }}
         </span>
       }
       <strong class="score">{{ standing.score }}</strong>

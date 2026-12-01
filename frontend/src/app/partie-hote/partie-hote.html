@@ -1,6 +1,4 @@
 <section class="page">
-  <audio #audio preload="auto"></audio>
-
   @if (errorMessage()) {
     <p class="message error">{{ errorMessage() }}</p>
   }
@@ -13,7 +11,7 @@
             <p class="muted">Rejoins la partie sur</p>
             <a class="join-url" [href]="joinUrl()" target="_blank">{{ joinUrl() }}</a>
             <p class="muted">avec le code</p>
-            <p class="code">{{ code }}</p>
+            <p class="code">{{ code | uppercase }}</p>
             @if (qrCode()) {
               <img class="qr" [src]="qrCode()" alt="QR code pour rejoindre la partie" />
             }
@@ -49,7 +47,7 @@
             Manche {{ round()?.roundNumber ?? '…' }} /
             {{ round()?.totalRounds ?? game.settings.roundCount }}
           </h1>
-          <span class="muted">Code {{ code }}</span>
+          <span class="muted">Code {{ code | uppercase }}</span>
         </div>
 
         @if (reveal(); as reveal) {
@@ -77,14 +75,7 @@
               [endsAt]="endsAt()"
               [totalSeconds]="game.settings.roundSeconds"
             ></app-countdown>
-            <div class="equalizer" aria-hidden="true">
-              <span></span><span></span><span></span><span></span><span></span>
-            </div>
-            @if (audioBlocked()) {
-              <button class="button play" type="button" (click)="playPreview()">
-                Lancer l'extrait
-              </button>
-            }
+            <app-audio-player [src]="previewUrl()"></app-audio-player>
             @if (round()?.choices?.length) {
               <ol class="choices">
                 @for (choice of round()!.choices; track $index) {
@@ -99,16 +90,8 @@
         }
       }
       @case ('FINISHED') {
-        <h1>Partie terminée</h1>
-        <div class="podium">
-          @for (standing of standings().slice(0, 3); track standing.playerId; let index = $index) {
-            <div class="step step-{{ index + 1 }}">
-              <span class="medal">{{ index + 1 }}</span>
-              <strong>{{ standing.nickname }}</strong>
-              <span>{{ standing.score }} pts</span>
-            </div>
-          }
-        </div>
+        <h1 class="finished">Partie terminée</h1>
+        <app-podium [standings]="standings()"></app-podium>
         <div class="card">
           <app-scoreboard [standings]="standings()"></app-scoreboard>
         </div>

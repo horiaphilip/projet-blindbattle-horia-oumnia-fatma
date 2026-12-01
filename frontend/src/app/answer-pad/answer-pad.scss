@@ -1,8 +1,10 @@
 .question {
   margin: 0 0 16px;
-  font-size: 1.2rem;
-  font-weight: 600;
+  font-family: var(--font-neon);
+  font-size: 1.5rem;
   text-align: center;
+  color: #fff;
+  text-shadow: var(--glow-cyan);
 }
 
 .choices {
@@ -14,9 +16,20 @@
 .choice {
   min-height: 96px;
   padding: 16px;
-  border: none;
+  border: 2px solid var(--neon);
   border-radius: 16px;
+  background: color-mix(in srgb, var(--neon) 16%, transparent);
   color: white;
+  text-shadow: 0 0 8px var(--neon);
+  box-shadow:
+    0 0 16px color-mix(in srgb, var(--neon) 55%, transparent),
+    inset 0 0 14px color-mix(in srgb, var(--neon) 25%, transparent);
+  transition: transform 0.1s;
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
   font-size: 1.05rem;
   font-weight: 700;
   overflow-wrap: anywhere;
@@ -29,19 +42,19 @@
 }
 
 .choice-0 {
-  background: #e5484d;
+  --neon: #ff2fb3;
 }
 
 .choice-1 {
-  background: #3e63dd;
+  --neon: #22e6ff;
 }
 
 .choice-2 {
-  background: #d4a017;
+  --neon: #ffe347;
 }
 
 .choice-3 {
-  background: #30a46c;
+  --neon: #a64dff;
 }
 
 .typed {

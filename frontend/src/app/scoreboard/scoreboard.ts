@@ -1,9 +1,11 @@
 import { Component, Input } from '@angular/core';
+import { NgClass } from '@angular/common';
 import { Standing } from '../game';
+import { PointsPipe } from '../points-pipe';
 
 @Component({
   selector: 'app-scoreboard',
-  imports: [],
+  imports: [NgClass, PointsPipe],
   templateUrl: './scoreboard.html',
   styleUrl: './scoreboard.scss',
 })

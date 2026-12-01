@@ -1,21 +1,38 @@
 .navigation {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 12px;
-  padding: 16px;
-  background: var(--surface);
+  padding: 12px 16px;
+  background: rgba(10, 6, 20, 0.88);
+  border-bottom: 1px solid rgba(255, 47, 179, 0.45);
+  box-shadow: 0 0 18px rgba(255, 47, 179, 0.25);
+  backdrop-filter: blur(6px);
 }
 
 .logo {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
   text-decoration: none;
 
-  span {
-    color: var(--primary);
+  .script {
+    font-size: 2rem;
+    color: #fff;
+    text-shadow: var(--glow-cyan);
+  }
+
+  .battle {
+    font-family: var(--font-neon);
+    font-size: 1.4rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: var(--glow-pink);
   }
 }
 

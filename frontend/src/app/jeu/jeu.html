@@ -1,7 +1,7 @@
 <section class="page">
   <div class="header">
     <strong>{{ player?.nickname }}</strong>
-    <span class="muted">Partie {{ code }}</span>
+    <span class="muted">Partie {{ code | uppercase }}</span>
   </div>
 
   @if (errorMessage()) {
@@ -21,12 +21,10 @@
       }
       @case ('PLAYING') {
         @if (reveal(); as reveal) {
-          <div class="card result" [class.correct]="me()?.correct" [class.wrong]="!me()?.correct">
+          <div class="card result" [ngClass]="me()?.correct ? 'correct' : 'wrong'">
             @if (me()?.correct) {
-              <h1>Bravo ! +{{ me()?.points }}</h1>
-              @if ((me()?.streak ?? 0) > 1) {
-                <p class="streak">🔥 Série de {{ me()?.streak }}</p>
-              }
+              <h1>Bravo !</h1>
+              <p class="gain">{{ me()?.points | points: me()?.streak ?? 0 }}</p>
             } @else if (me()?.answered) {
               <h1>Raté...</h1>
             } @else {
@@ -73,6 +71,7 @@
             </p>
           }
         </div>
+        <app-podium [standings]="standings()"></app-podium>
         <div class="card">
           <app-scoreboard
             [standings]="standings()"
