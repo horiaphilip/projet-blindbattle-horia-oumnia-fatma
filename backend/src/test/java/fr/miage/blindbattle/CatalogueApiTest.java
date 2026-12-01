@@ -41,10 +41,21 @@ class CatalogueApiTest {
         when(deezer.playlistTracks(anyLong())).thenReturn(nine(100));
         mvc.perform(get("/themes"))
             .andExpect(status().isOk())
-            .andExpect(jsonPath("$", hasSize(9)))
-            .andExpect(jsonPath("$[0].id").value("chart-world"))
-            .andExpect(jsonPath("$[0].category").value("Classements"))
+            .andExpect(jsonPath("$", hasSize(10)))
+            .andExpect(jsonPath("$[0].id").value("soiree-etudiante"))
+            .andExpect(jsonPath("$[0].category").value("Soirée"))
+            .andExpect(jsonPath("$[1].id").value("chart-world"))
             .andExpect(jsonPath("$[0].coverUrl").value("cover.jpg"));
+    }
+
+    @Test void mixedThemeCombinesItsPlaylistsWithoutDuplicates() {
+        when(deezer.playlistTracks(10478084962L)).thenReturn(nine(1000));
+        when(deezer.playlistTracks(13647278461L)).thenReturn(nine(1000));
+        when(deezer.playlistTracks(15734479821L)).thenReturn(nine(1100));
+        List<TrackEntity> easy = catalogue.pool("soiree-etudiante", Difficulty.EASY);
+        List<TrackEntity> hard = catalogue.pool("soiree-etudiante", Difficulty.HARD);
+        assertThat(easy.size() + hard.size()).isEqualTo(18);
+        assertThat(easy).hasSize(6);
     }
 
     @Test void themeEasyKeepsMostPopular() throws Exception {

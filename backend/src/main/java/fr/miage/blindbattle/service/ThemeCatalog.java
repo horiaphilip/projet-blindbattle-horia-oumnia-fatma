@@ -10,6 +10,8 @@ public class ThemeCatalog {
     public static final String ARTIST_PREFIX = "artist-";
 
     private final List<Theme> themes = List.of(
+            new Theme("soiree-etudiante", "Soirée étudiante", "Soirée",
+                    List.of(10478084962L, 13647278461L, 15734479821L)),
             new Theme(WORLD_CHART, "Top Monde", "Classements", 3155776842L),
             new Theme("chart-fr", "Top France", "Classements", 1109890291L),
             new Theme("genre-rap", "Rap", "Genres", 1071669561L),
