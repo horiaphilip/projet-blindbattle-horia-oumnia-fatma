@@ -56,14 +56,6 @@ services:
       - backend
     restart: unless-stopped
 
-  tunnel:
-    image: cloudflare/cloudflared:latest
-    command: tunnel --no-autoupdate --url http://frontend:80
-    depends_on:
-      - frontend
-    profiles:
-      - tunnel
-
 volumes:
   postgres-data:
   caddy-data:

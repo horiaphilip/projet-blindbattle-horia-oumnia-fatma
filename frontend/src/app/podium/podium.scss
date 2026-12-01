@@ -7,6 +7,8 @@
 }
 
 .step {
+  --tone: var(--secondary);
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -14,21 +16,29 @@
   gap: 6px;
   width: 30%;
   max-width: 200px;
-  padding: 16px 8px;
-  border: 2px solid var(--secondary);
+  padding: 16px 8px 20px;
+  border: 1px solid color-mix(in srgb, var(--tone) 70%, transparent);
   border-bottom: none;
-  border-radius: 18px 18px 0 0;
-  background: rgba(22, 13, 44, 0.9);
-  box-shadow: 0 0 16px rgba(34, 230, 255, 0.35);
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--tone) 30%, transparent),
+    rgba(16, 8, 36, 0.6)
+  );
+  box-shadow: 0 -10px 40px color-mix(in srgb, var(--tone) 30%, transparent);
   text-align: center;
   overflow-wrap: anywhere;
+  transform-origin: bottom;
+  animation: grow 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
 }
 
 .medal {
-  font-family: var(--font-neon);
+  font-family: var(--font-display);
   font-size: 2.4rem;
-  color: #fff;
-  text-shadow: var(--glow-cyan);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--tone);
+  text-shadow: 0 0 18px var(--tone);
 }
 
 .nickname {
@@ -37,32 +47,49 @@
 
 .score {
   color: var(--muted);
+  font-size: 0.9rem;
 }
 
 .step-1 {
+  --tone: var(--accent);
   order: 2;
-  min-height: 210px;
-  border-color: var(--accent);
-  box-shadow: 0 0 24px rgba(255, 227, 71, 0.5);
+  min-height: 220px;
+  animation-delay: 0.5s;
+
+  &::before {
+    content: '👑';
+    position: absolute;
+    top: -34px;
+    font-size: 2rem;
+    animation: float 2.4s ease-in-out infinite;
+  }
 
   .medal {
-    font-size: 3rem;
-    text-shadow: var(--glow-yellow);
+    font-size: 3.2rem;
   }
 }
 
 .step-2 {
   order: 1;
-  min-height: 165px;
+  min-height: 170px;
+  animation-delay: 0.25s;
 }
 
 .step-3 {
+  --tone: var(--primary);
   order: 3;
-  min-height: 135px;
-  border-color: var(--primary);
-  box-shadow: 0 0 16px rgba(255, 47, 179, 0.4);
+  min-height: 140px;
+}
 
-  .medal {
-    text-shadow: var(--glow-pink);
+@keyframes grow {
+  from {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+}
+
+@keyframes float {
+  50% {
+    transform: translateY(-6px) rotate(-6deg);
   }
 }

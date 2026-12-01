@@ -1,8 +1,20 @@
 <nav class="navigation">
-  <a class="logo" routerLink=""
-    ><span class="script">Blind</span><span class="battle">Battle</span></a
+  <a class="logo" routerLink="" aria-label="BlindBattle, accueil">
+    <span class="script">Blind</span>
+    <span class="battle">Battle</span>
+  </a>
+  <button
+    class="burger"
+    type="button"
+    [class.open]="menuOpen()"
+    [attr.aria-expanded]="menuOpen()"
+    aria-controls="menu"
+    aria-label="Menu"
+    (click)="toggleMenu()"
   >
-  <div class="links">
+    <span></span><span></span><span></span>
+  </button>
+  <div id="menu" class="links" [class.open]="menuOpen()" (click)="closeMenu()">
     <a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }"
       >Accueil</a
     >

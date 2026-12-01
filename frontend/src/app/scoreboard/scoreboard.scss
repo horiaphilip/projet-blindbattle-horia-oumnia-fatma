@@ -5,33 +5,54 @@
 }
 
 .row {
+  --tone: rgba(255, 255, 255, 0.5);
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  margin-bottom: 6px;
-  border: 1px solid rgba(166, 77, 255, 0.35);
-  border-radius: 10px;
-  background: rgba(42, 29, 79, 0.6);
+  gap: 14px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  animation: slide 0.4s ease-out both;
 
   &.me {
     border-color: var(--secondary);
-    box-shadow: 0 0 14px rgba(34, 230, 255, 0.45);
+    background: rgba(34, 230, 255, 0.08);
+    box-shadow: 0 0 20px rgba(34, 230, 255, 0.3);
   }
 
-  &.podium .rank {
-    color: var(--primary);
+  &.podium:nth-child(1) {
+    --tone: var(--accent);
+  }
+
+  &.podium:nth-child(2) {
+    --tone: var(--secondary);
+  }
+
+  &.podium:nth-child(3) {
+    --tone: var(--primary);
+  }
+}
+
+@for $i from 1 through 8 {
+  .row:nth-child(#{$i}) {
+    animation-delay: #{$i * 0.05}s;
   }
 }
 
 .rank {
   min-width: 2ch;
-  font-weight: 800;
+  font-family: var(--font-display);
+  font-weight: 900;
+  color: var(--tone);
+  text-shadow: 0 0 10px var(--tone);
 }
 
 .nickname {
   flex: 1;
   min-width: 0;
+  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -46,9 +67,17 @@
 
 .score {
   min-width: 5ch;
+  font-family: var(--font-display);
   text-align: right;
 }
 
 .muted {
   color: var(--muted);
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
 }

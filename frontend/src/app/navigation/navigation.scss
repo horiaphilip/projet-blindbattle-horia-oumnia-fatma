@@ -16,23 +16,30 @@
 
 .logo {
   display: flex;
-  align-items: baseline;
-  gap: 6px;
+  align-items: center;
+  gap: 8px;
   text-decoration: none;
 
   .script {
-    font-size: 2rem;
+    font-size: 1.9rem;
+    line-height: 1;
     color: #fff;
     text-shadow: var(--glow-cyan);
+    transform: rotate(-6deg);
   }
 
   .battle {
-    font-family: var(--font-neon);
-    font-size: 1.4rem;
-    letter-spacing: 0.12em;
+    margin-left: 2px;
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
     text-transform: uppercase;
-    color: #fff;
-    text-shadow: var(--glow-pink);
+    background: linear-gradient(100deg, #fff 20%, #ffb3e6 50%, var(--primary) 75%, var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 8px rgba(255, 47, 179, 0.5));
   }
 }
 
@@ -57,6 +64,100 @@
 
     &.active {
       color: var(--text);
+    }
+  }
+}
+
+.burger {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .burger {
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+
+    span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      border-radius: 2px;
+      background: #fff;
+      transition:
+        transform 0.25s,
+        opacity 0.25s;
+    }
+
+    &.open span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    &.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    &.open span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+
+  .links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 4px;
+    max-height: calc(100svh - 70px);
+    overflow-y: auto;
+    padding: 12px 16px 20px;
+    background: #0b0618;
+    border-bottom: 1px solid rgba(255, 47, 179, 0.45);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(14px);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity 0.2s,
+      transform 0.2s,
+      visibility 0.2s;
+
+    &.open {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+    }
+
+    a:not(.button) {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 1.05rem;
+
+      &.active {
+        background: rgba(255, 47, 179, 0.14);
+        box-shadow: inset 3px 0 0 var(--primary);
+      }
+    }
+
+    .user-name {
+      padding: 12px 14px 4px;
+    }
+
+    .button {
+      margin-top: 8px;
+      padding: 12px 18px;
+      text-align: center;
     }
   }
 }

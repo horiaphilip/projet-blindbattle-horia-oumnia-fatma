@@ -1,42 +1,59 @@
-<div class="beams" aria-hidden="true"></div>
-<section class="page hero">
-  <div class="disco" aria-hidden="true">
-    <span class="string"></span>
-    <span class="ball"></span>
+<section class="hero">
+  <app-hero-scene class="scene" aria-hidden="true"></app-hero-scene>
+
+  <div class="content">
+    <p class="tag">Quiz musical en live</p>
+    <h1 class="title">
+      <span class="script blind">Blind</span>
+      <span class="battle">Battle</span>
+    </h1>
+    <p class="slogan">
+      <span class="chevrons">&gt;&gt;&gt;</span> Le blind test avec tes amis
+      <span class="chevrons">&lt;&lt;&lt;</span>
+    </p>
+    <p class="lead">
+      Écoute 30 secondes de musique, trouve le titre ou l'artiste avant les autres et grimpe au
+      classement en direct.
+    </p>
+    <div class="actions">
+      <a class="button" routerLink="/rejoindre">Rejoindre une partie</a>
+      <a class="button secondary" routerLink="/partie/nouvelle">Créer une partie</a>
+    </div>
   </div>
 
-  <div class="sign">
-    <p class="script blind">Blind</p>
-    <p class="battle">Battle</p>
-    <p class="script tagline">quiz musical en live</p>
-  </div>
+  <a class="badge" routerLink="/rejoindre" aria-label="Rejoindre une partie">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <defs>
+        <path id="circle" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+      </defs>
+      <text>
+        <textPath href="#circle">écoute · trouve · gagne · écoute · trouve · gagne ·</textPath>
+      </text>
+    </svg>
+    <span class="play">▶</span>
+  </a>
 
-  <p class="slogan">
-    <span class="chevrons">&gt;&gt;&gt;&gt;</span>
-    <span>Le blind test avec tes amis</span>
-    <span class="chevrons">&lt;&lt;&lt;&lt;</span>
-  </p>
-  <p class="lead">
-    Écoute 30 secondes de musique, trouve le titre ou l'artiste avant les autres et grimpe au
-    classement en direct.
-  </p>
-  <div class="actions">
-    <a class="button" routerLink="/rejoindre">Rejoindre une partie</a>
-    <a class="button secondary" routerLink="/partie/nouvelle">Créer une partie</a>
-  </div>
+  <span class="scroll" aria-hidden="true"></span>
+</section>
 
+<section class="page how">
+  <p class="tag">Comment ça marche</p>
+  <h2>Trois étapes, zéro installation</h2>
   <ol class="steps">
     <li class="card">
-      <span class="number">1</span>
-      L'animateur lance une partie sur le grand écran
+      <span class="number">01</span>
+      <strong>Lance</strong>
+      <span>L'animateur crée une partie sur le grand écran</span>
     </li>
     <li class="card">
-      <span class="number">2</span>
-      Les joueurs scannent le QR code avec leur téléphone
+      <span class="number">02</span>
+      <strong>Scanne</strong>
+      <span>Les joueurs rejoignent avec le QR code sur leur téléphone</span>
     </li>
     <li class="card">
-      <span class="number">3</span>
-      Le plus rapide à trouver gagne le plus de points
+      <span class="number">03</span>
+      <strong>Gagne</strong>
+      <span>Le plus rapide à trouver remporte le plus de points</span>
     </li>
   </ol>
 </section>

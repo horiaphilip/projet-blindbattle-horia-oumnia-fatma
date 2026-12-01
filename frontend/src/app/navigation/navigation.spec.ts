@@ -60,4 +60,18 @@ describe('Navigation', () => {
     component.logout();
     expect(authService.logout).toHaveBeenCalled();
   });
+
+  it('should open and close the mobile menu', () => {
+    const burger: HTMLButtonElement = fixture.nativeElement.querySelector('.burger');
+    const links: HTMLElement = fixture.nativeElement.querySelector('.links');
+    burger.click();
+    fixture.detectChanges();
+    expect(component.menuOpen()).toBeTrue();
+    expect(links.classList).toContain('open');
+    expect(burger.getAttribute('aria-expanded')).toBe('true');
+    links.querySelector('a')!.click();
+    fixture.detectChanges();
+    expect(component.menuOpen()).toBeFalse();
+    expect(links.classList).not.toContain('open');
+  });
 });
