@@ -11,7 +11,9 @@ import fr.miage.blindbattle.integration.deezer.DeezerClient;
 import fr.miage.blindbattle.integration.deezer.DeezerTrack;
 import fr.miage.blindbattle.integration.deezer.DeezerUnavailable;
 import java.util.Comparator;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -75,7 +77,10 @@ public class CatalogueService {
     private List<DeezerTrack> deezerTracks(String themeId) {
         if (themeId.startsWith(ThemeCatalog.ARTIST_PREFIX)) return deezer.artistTop(artistId(themeId));
         Theme theme = catalog.find(themeId).orElseThrow(() -> new ThemeNotFound(themeId));
-        return deezer.playlistTracks(theme.playlistId());
+        Map<Long, DeezerTrack> unique = new LinkedHashMap<>();
+        theme.playlistIds().forEach(playlistId -> deezer.playlistTracks(playlistId)
+                .forEach(track -> unique.putIfAbsent(track.id(), track)));
+        return List.copyOf(unique.values());
     }
 
     private ThemeView themeView(String id, List<DeezerTrack> source) {
