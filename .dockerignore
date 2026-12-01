@@ -1,0 +1,11 @@
+.git
+.github
+**/node_modules
+**/dist
+**/.angular
+**/target
+**/data
+backend/config
+backend/bruno
+**/.idea
+**/.vscode

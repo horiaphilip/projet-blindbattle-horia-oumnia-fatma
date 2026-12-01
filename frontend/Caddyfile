@@ -1,6 +1,6 @@
 {$DOMAIN::80} {
 	handle /api/* {
-		reverse_proxy backend:8080 {
+		reverse_proxy {$BACKEND:backend:8080} {
 			flush_interval -1
 		}
 	}

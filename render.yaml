@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: blindbattle
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JMS_URL
+        sync: false
+      - key: JMS_USER
+        sync: false
+      - key: JMS_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
