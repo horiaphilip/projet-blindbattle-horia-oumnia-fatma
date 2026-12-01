@@ -1,6 +1,9 @@
 # BlindBattle_HoriaFilip_Oumnia_Fatma
 
 
+
+
+![Diagramme de composants](diagramme-composants.svg)
 ## Catalogue musical et intégration Deezer (Oumnia)
 
 Cette partie fournit la musique du jeu : elle récupère les morceaux sur l'API publique Deezer, les garde en cache dans notre base et les propose sous forme de thèmes (Top France, Rap, Années 90, « 100% Stromae »…) que l'hôte choisit avant de lancer une partie.
