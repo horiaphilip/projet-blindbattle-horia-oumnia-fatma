@@ -6,7 +6,7 @@
 
 BlindBattle est un blind test multijoueur en direct. L'animateur lance une partie sur le grand écran, les joueurs la rejoignent depuis leur téléphone avec un QR code, écoutent un extrait Deezer de 30 secondes et répondent le plus vite possible. Le classement se met à jour en direct.
 
-Équipe : Horia Filip Radulescu, Oumnia, Fatma.
+Équipe : Horia Filip Radulescu, Oumnia Hannouni, Fatma Mansour.
 
 ## Diagramme de composants
 
